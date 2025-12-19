@@ -1,0 +1,15 @@
+services:
+    postgres_db:
+        image: postgres:16-alpine # Use a specific version for stability (e.g., postgres:16)
+        container_name: exom-postgres
+        environment:
+            POSTGRES_USER: postgres # The PostgreSQL user (replaces default 'postgres' user if specified)
+            POSTGRES_PASSWORD: postgres # The password for the specified user
+            POSTGRES_DB: ecom # The default database to create on first run
+        ports:
+            - "5432:5432" # Map port 5432 on the host to port 5432 in the container
+        volumes:
+            - postgres_data:/var/lib/postgresql/data # Persist data in a named volume
+
+volumes:
+    postgres_data: # Define the named volume
